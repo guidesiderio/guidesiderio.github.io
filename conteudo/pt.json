@@ -49,6 +49,17 @@
   ],
   "entregas": [
     {
+      "id": "painel-contratos",
+      "nome": "Painel de Contratos",
+      "organizacao": "PRAD/UFPI",
+      "ano": 2026,
+      "tecnologias": ["Looker Studio"],
+      "problema": "A universidade ainda não tinha um painel de BI.",
+      "solucao": "Painel em Looker Studio com os dados de contratos, publicado no site da UFPI.",
+      "resultado": "Primeiro painel de BI da universidade, aberto ao público.",
+      "link": { "rotulo": "Abrir o painel", "url": "https://ufpi.br/ccon/painel-contratos-ccon" }
+    },
+    {
       "id": "lotacao-paradigma",
       "nome": "Painel da Lotação Paradigma",
       "organizacao": "TJ-PI",
@@ -80,17 +91,6 @@
       "solucao": "Extratores incrementais registram os dados de cada dia e alimentam o painel.",
       "resultado": "O histórico diário da distribuição passou a existir e pode ser consultado no painel.",
       "link": null
-    },
-    {
-      "id": "painel-contratos",
-      "nome": "Painel de Contratos",
-      "organizacao": "PRAD/UFPI",
-      "ano": 2026,
-      "tecnologias": ["Looker Studio"],
-      "problema": "A universidade ainda não tinha um painel de BI.",
-      "solucao": "Painel em Looker Studio com os dados de contratos, publicado no site da UFPI.",
-      "resultado": "Primeiro painel de BI da universidade, aberto ao público.",
-      "link": { "rotulo": "Abrir o painel", "url": "https://ufpi.br/ccon/painel-contratos-ccon" }
     }
   ],
   "metodo": {

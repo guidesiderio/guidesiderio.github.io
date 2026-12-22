@@ -49,6 +49,17 @@
   ],
   "entregas": [
     {
+      "id": "painel-contratos",
+      "nome": "Contracts Dashboard",
+      "organizacao": "PRAD/UFPI",
+      "ano": 2026,
+      "tecnologias": ["Looker Studio"],
+      "problema": "The university did not have a BI dashboard yet.",
+      "solucao": "A Looker Studio dashboard with contract data, published on the UFPI website.",
+      "resultado": "The university's first BI dashboard, open to the public.",
+      "link": { "rotulo": "Open dashboard", "url": "https://ufpi.br/ccon/painel-contratos-ccon" }
+    },
+    {
       "id": "lotacao-paradigma",
       "nome": "Benchmark Staffing Dashboard",
       "organizacao": "TJ-PI",
@@ -80,17 +91,6 @@
       "solucao": "Incremental extractors record each day's data and feed the dashboard.",
       "resultado": "A daily history of case assignment now exists and can be explored in the dashboard.",
       "link": null
-    },
-    {
-      "id": "painel-contratos",
-      "nome": "Contracts Dashboard",
-      "organizacao": "PRAD/UFPI",
-      "ano": 2026,
-      "tecnologias": ["Looker Studio"],
-      "problema": "The university did not have a BI dashboard yet.",
-      "solucao": "A Looker Studio dashboard with contract data, published on the UFPI website.",
-      "resultado": "The university's first BI dashboard, open to the public.",
-      "link": { "rotulo": "Open dashboard", "url": "https://ufpi.br/ccon/painel-contratos-ccon" }
     }
   ],
   "metodo": {

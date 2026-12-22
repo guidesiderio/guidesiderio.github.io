@@ -32,6 +32,10 @@ O e-mail vem de `conteudo/` e é público. O telefone é opcional e nunca entra 
 
 Os arquivos gerados com `--contato` contêm o telefone. Não os copie para uma pasta versionada.
 
+## Currículo do site
+
+Os PDFs públicos de `assets/curriculo/` vêm prontos, feitos fora do repositório, e são trocados à mão. Eles não são a saída de `materiais/gerar.mjs`, que não os cria nem altera. Para trocar, siga "Trocar o currículo para baixar" em [AGENTS.md](../AGENTS.md).
+
 ## Testes
 
 ```

@@ -25,15 +25,23 @@ Site estático público. O texto vem de `conteudo/`; o HTML é gerado. Requer No
 
 `node materiais/gerar.mjs` cria esses textos em `materiais/saida/`, que não é versionada e pode conter telefone. Instruções em `materiais/LEIAME.md`.
 
+## Trocar o currículo para baixar
+
+1. Substitua `assets/curriculo/curriculo-guilherme-desiderio.pdf` (PT) e `resume-guilherme-desiderio.pdf` (EN), com os mesmos nomes. Eles vêm prontos, feitos fora do repositório; não use a saída de `materiais/gerar.mjs`. Cada PDF deve ter uma página e nenhum telefone.
+2. Rode `node verificacoes/curriculo.mjs --registrar`. O comando requer `pdftotext` e `pdfinfo`, procura dado pessoal no texto, nos metadados e nos links e grava o SHA-256 em `verificacoes/curriculo.json`. Não edite esse arquivo à mão.
+3. Abra os PDFs (imagem não é lida), rode `node verificacoes/tudo.mjs` e inclua os PDFs e o registro no mesmo commit.
+
+Qualquer outro PDF, ou um PDF diferente do registrado, é recusado. Não é preciso gerar as páginas de novo.
+
 ## Trocar a foto
 
 Substitua `assets/foto.jpg` por outra com o mesmo nome. Nada mais muda, e não é preciso gerar de novo. Use JPEG quadrado, de 256 px a 400 px de lado, até 40 KB e sem metadados (a foto do celular pode guardar o local).
 
-## Trocar as capturas dos projetos
+## Trocar as capturas das entregas e dos projetos
 
-- Cada captura fica em `assets/projetos/<id do projeto>.webp`: 1120 x 700 px, até 60 KB, tema escuro se o site tiver, sem dado pessoal na tela.
-- Mesmo projeto: substitua o arquivo com o mesmo nome. Se a tela mudou, atualize o texto alternativo em `capturas`, em `gerador/rotulos.json`, em PT e EN, e gere de novo.
-- Projeto novo: crie o arquivo e a entrada em `capturas` nos dois idiomas. Projeto sem site público fica sem imagem.
+- Cada captura fica em `assets/projetos/<id do item>.webp`: 1120 px de largura, altura livre, até 60 KB, WebP com perda e sem metadados, tema escuro se o site tiver, sem dado pessoal na tela.
+- Mesmo item: substitua o arquivo com o mesmo nome. Se a altura mudou, gere de novo. Se a tela mudou, atualize o texto alternativo em `capturas`, em `gerador/rotulos.json`, em PT e EN, e gere de novo.
+- Item novo: crie o arquivo e a entrada em `capturas` nos dois idiomas. Só use tela pública ou de exemplo, com dados fictícios.
 - A verificação de privacidade não lê imagem. Olhe a captura antes do commit.
 
 ## Mudanças no visual ou no gerador

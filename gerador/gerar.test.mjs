@@ -121,7 +121,7 @@ test('mailto fora de links é recusado', () => {
   assert.match(stderr, /projetos\[0\]\.links\[0\]\.url/);
 });
 
-test('cada captura de projeto tem texto alternativo nos dois idiomas, arquivo leve e tamanho declarado', () => {
+test('cada captura tem texto alternativo nos dois idiomas, arquivo leve e tamanho declarado', () => {
   const raiz = join(import.meta.dirname, '..');
   const { pt, en } = JSON.parse(readFileSync(join(import.meta.dirname, 'rotulos.json'), 'utf8'));
   const ids = Object.keys(pt.capturas);
@@ -129,10 +129,41 @@ test('cada captura de projeto tem texto alternativo nos dois idiomas, arquivo le
   const saida = join(pasta, 'capturas');
   assert.equal(gerar(join(raiz, 'conteudo'), saida).status, 0);
   for (const id of ids) {
-    assert.ok(readFileSync(join(saida, `assets/projetos/${id}.webp`)).length <= 60 * 1024, id);
+    const webp = readFileSync(join(saida, `assets/projetos/${id}.webp`));
+    assert.ok(webp.length <= 60 * 1024, id);
+    // Tamanho lido do quadro VP8, depois do código de início 9d 01 2a.
+    const inicio = webp.indexOf(Buffer.from([0x9d, 0x01, 0x2a])) + 3;
+    const [largura, altura] = [webp.readUInt16LE(inicio), webp.readUInt16LE(inicio + 2)];
+    assert.equal(largura, 1120, id);
     for (const pagina of ['index.html', 'en/index.html']) {
       const imagem = readFileSync(join(saida, pagina), 'utf8').match(new RegExp(`<img[^>]*/projetos/${id}\\.webp"[^>]*>`))?.[0];
-      assert.match(imagem ?? '', /width="1120" height="700" loading="lazy"[^>]* alt="[^"]+"/, `${pagina}: ${id}`);
+      assert.match(imagem ?? '', new RegExp(`width="${largura}" height="${altura}" loading="lazy"[^>]* alt="[^"]+"`), `${pagina}: ${id}`);
     }
   }
+});
+
+test('cada página oferece o currículo do seu idioma no topo e os dois no contato', () => {
+  const saida = join(pasta, 'curriculo');
+  assert.equal(gerar(join(import.meta.dirname, 'exemplo'), saida).status, 0);
+  const PT = ['curriculo-guilherme-desiderio.pdf', 'pt-BR', 'Baixar currículo (PDF)'];
+  const EN = ['resume-guilherme-desiderio.pdf', 'en', 'Download résumé (PDF)'];
+  for (const [arquivo, base, esperados] of [['index.html', './', [PT, PT, EN]], ['en/index.html', '../', [EN, EN, PT]]]) {
+    const links = readFileSync(join(saida, arquivo), 'utf8').match(/<li class="baixar">.*?<\/li>/g);
+    assert.equal(links.length, 3);
+    esperados.forEach(([pdf, lang, texto], i) => {
+      assert.ok(links[i].includes(`<a href="${base}assets/curriculo/${pdf}" lang="${lang}" hreflang="${lang}" type="application/pdf" download>`), links[i]);
+      assert.ok(links[i].includes(texto), links[i]);
+      assert.ok(existsSync(join(saida, 'assets/curriculo', pdf)));
+    });
+  }
+});
+
+test('sem um dos PDFs do currículo o gerador falha e não escreve nada', () => {
+  const raiz = join(pasta, 'sem-pdf');
+  for (const nome of ['gerador', 'conteudo', 'assets']) cpSync(join(import.meta.dirname, '..', nome), join(raiz, nome), { recursive: true });
+  rmSync(join(raiz, 'assets/curriculo/resume-guilherme-desiderio.pdf'));
+  const { status, stderr } = spawnSync(process.execPath, [join(raiz, 'gerador/gerar.mjs')], { encoding: 'utf8' });
+  assert.equal(status, 1);
+  assert.match(stderr, /assets\/curriculo\/resume-guilherme-desiderio\.pdf: não existe/);
+  assert.ok(!existsSync(join(raiz, 'index.html')));
 });

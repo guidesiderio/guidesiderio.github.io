@@ -9,12 +9,11 @@ import { parseArgs } from 'node:util';
 const SITE = 'https://guidesiderio.github.io/';
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ARQUIVOS_ESTATICOS = ['site.css', 'icone.svg', 'foto.jpg', 'og.png', 'fontes/inter.woff2', 'fontes/OFL.txt'];
-// Captura de projeto: assets/projetos/<id do projeto>.webp, com o texto alternativo em rotulos.json.
-const CAPTURA = { largura: 1120, altura: 700 };
+// Captura de entrega ou projeto: assets/projetos/<id>.webp, com o texto alternativo em rotulos.json.
 const arquivoDaCaptura = (id) => `projetos/${id}.webp`;
 const PAGINAS = {
-  pt: { lang: 'pt-BR', locale: 'pt_BR', url: SITE, base: './', outra: 'en/', arquivo: 'index.html' },
-  en: { lang: 'en', locale: 'en_US', url: `${SITE}en/`, base: '../', outra: '../', arquivo: 'en/index.html' },
+  pt: { lang: 'pt-BR', locale: 'pt_BR', url: SITE, base: './', outra: 'en/', arquivo: 'index.html', curriculo: 'curriculo/curriculo-guilherme-desiderio.pdf' },
+  en: { lang: 'en', locale: 'en_US', url: `${SITE}en/`, base: '../', outra: '../', arquivo: 'en/index.html', curriculo: 'curriculo/resume-guilherme-desiderio.pdf' },
 };
 const SECOES_COM_ID = ['experiencias', 'entregas', 'projetos'];
 
@@ -180,6 +179,26 @@ const linkComContexto = (link, nome) =>
 const tecnologias = (r, itens) =>
   html`<p class="tecnologias"><span class="so-leitor">${r.tecnologias}: </span>${itens.join(' · ')}</p>`;
 
+const linkDoCurriculo = (base, chave, conteudo) => {
+  const { lang, curriculo } = PAGINAS[chave];
+  return html`<a href="${base}assets/${curriculo}" lang="${lang}" hreflang="${lang}" type="application/pdf" download>${conteudo}</a>`;
+};
+
+// Largura e altura ficam no cabeçalho do WebP comum (VP8). O formato estendido, que aceita metadados, é recusado.
+function tamanhoDaCaptura(id) {
+  const arquivo = arquivoDaCaptura(id);
+  const imagem = readFileSync(join(RAIZ, 'assets', arquivo));
+  if (imagem.toString('latin1', 8, 16) !== 'WEBPVP8 ') {
+    throw new ErroDeConteudo(`assets/${arquivo}: use WebP com perda, sem transparência nem metadados`);
+  }
+  return { largura: imagem.readUInt16LE(26) & 0x3fff, altura: imagem.readUInt16LE(28) & 0x3fff };
+}
+function captura(r, base, id) {
+  if (!r.capturas[id]) return null;
+  const { largura, altura } = tamanhoDaCaptura(id);
+  return html`<img class="captura" src="${base}assets/${arquivoDaCaptura(id)}" width="${largura}" height="${altura}" loading="lazy" decoding="async" alt="${r.capturas[id]}">`;
+}
+
 function cabecaHtml({ lang, titulo, base, extra }) {
   return html`<!doctype html>
 <html lang="${lang}">
@@ -242,7 +261,8 @@ function metadados(c, chave) {
 <script type="application/ld+json">${jsonSeguro(dadosDaPessoa(c, pagina.url))}</script>`;
 }
 
-function pagina(c, r, chave) {
+function pagina(c, rotulos, chave) {
+  const r = rotulos[chave];
   const { lang, base, outra } = PAGINAS[chave];
   const f = formatadores(r);
   const secoes = [
@@ -280,7 +300,8 @@ ${secoes.map(([id, nome]) => html`<li><a href="#${id}">${nome}</a></li>
 </nav>
 <ul class="links">
 ${c.links.map((l) => html`<li>${linkDeContato(l, l.rotulo)}</li>
-`)}</ul>
+`)}<li class="baixar">${linkDoCurriculo(base, chave, r.baixar_curriculo)}</li>
+</ul>
 </div>
 </header>
 
@@ -301,6 +322,7 @@ ${c.entregas.map((e) => html`<article class="item entrega" id="entrega-${e.id}">
 <p class="detalhe"><span class="rotulo">${r.solucao}</span> ${e.solucao}</p>
 ${tecnologias(r, e.tecnologias)}
 ${e.link && html`<p class="links">${linkComContexto(e.link, e.nome)}</p>`}
+${captura(r, base, e.id)}
 </div>
 </article>
 `)}</section>
@@ -330,7 +352,7 @@ ${tecnologias(r, p.tecnologias)}
 ${p.links.length > 0 && html`<ul class="links">
 ${p.links.map((l) => html`<li>${linkComContexto(l, p.nome)}</li>
 `)}</ul>`}
-${r.capturas[p.id] && html`<img class="captura" src="${base}assets/${arquivoDaCaptura(p.id)}" width="${CAPTURA.largura}" height="${CAPTURA.altura}" loading="lazy" decoding="async" alt="${r.capturas[p.id]}">`}
+${captura(r, base, p.id)}
 </div>
 </article>
 `)}</section>
@@ -379,6 +401,7 @@ ${c.idiomas.map((x) => html`<li>${x.nome} <span>${x.nivel}</span></li>
 <p class="descricao">${r.contato_texto}</p>
 <ul>
 ${c.links.map((l) => html`<li>${linkDeContato(l, html`<span>${l.rotulo}</span> <span>${l.url.replace(/^mailto:|^https?:\/\/(www\.)?|\/$/g, '')}</span>`)}</li>
+`)}${[chave, chave === 'pt' ? 'en' : 'pt'].map((i) => html`<li class="baixar">${linkDoCurriculo(base, i, html`<span>${rotulos[i].curriculo}</span> <span>${rotulos[i].baixar_curriculo}</span>`)}</li>
 `)}</ul>
 </footer>
 </div>
@@ -461,11 +484,17 @@ function executar() {
   const saida = resolve(values.saida);
   const conteudo = lerConteudo(resolve(values.conteudo));
   const rotulos = lerJson(join(RAIZ, 'gerador', 'rotulos.json'));
-  const estaticos = [...ARQUIVOS_ESTATICOS, ...Object.keys(rotulos.pt.capturas).map(arquivoDaCaptura)];
+  const estaticos = [
+    ...ARQUIVOS_ESTATICOS,
+    ...Object.values(PAGINAS).map(({ curriculo }) => curriculo),
+    ...Object.keys(rotulos.pt.capturas).map(arquivoDaCaptura),
+  ];
+  const ausentes = estaticos.filter((arquivo) => !existsSync(join(RAIZ, 'assets', arquivo)));
+  if (ausentes.length) throw new ErroDeConteudo(ausentes.map((arquivo) => `assets/${arquivo}: não existe`).join('\n'));
 
   // Tudo é montado antes da primeira escrita: um erro não deixa o site pela metade.
   const arquivos = Object.entries(PAGINAS).map(([chave, { arquivo }]) => [
-    arquivo, pagina(conteudo[chave], rotulos[chave], chave),
+    arquivo, pagina(conteudo[chave], rotulos, chave),
   ]);
   arquivos.push(['404.html', pagina404(rotulos)], ['sitemap.xml', sitemap()], ['robots.txt', ROBOTS]);
 

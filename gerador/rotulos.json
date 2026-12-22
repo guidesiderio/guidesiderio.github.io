@@ -12,8 +12,10 @@
     "experiencia": "Experiência",
     "projetos": "Projetos",
     "capturas": {
+      "painel-contratos": "Painel em azul e amarelo: total de contratos, valor anual, valor mensal e contratos que encerram em 90 dias no topo; abaixo, gráficos por campus, ano e categoria.",
       "clima-teresina": "Tela inicial do painel, em tema escuro: a pergunta \"Teresina está mais quente?\", a tendência das máximas por década e uma faixa de listras coloridas com um mês em cada listra.",
-      "guia-bcc": "Tela inicial do guia, em tema escuro: título, campo de busca, botão do chat e uma ficha com a versão e o número de respostas."
+      "guia-bcc": "Tela inicial do guia, em tema escuro: título, campo de busca, botão do chat e uma ficha com a versão e o número de respostas.",
+      "banco-de-horas": "Tela de exemplo com dados fictícios: o saldo real em números grandes, junto do saldo que a intranet mostra, e um resumo do período ao lado."
     },
     "habilidades": "Habilidades",
     "formacao": "Formação",
@@ -21,6 +23,8 @@
     "idiomas": "Idiomas",
     "contato": "Contato",
     "contato_texto": "Entre em contato por um destes canais.",
+    "curriculo": "Currículo",
+    "baixar_curriculo": "Baixar currículo (PDF)",
     "tecnologias": "Tecnologias",
     "local": "Local",
     "disponibilidade": "Disponibilidade",
@@ -47,8 +51,10 @@
     "experiencia": "Experience",
     "projetos": "Projects",
     "capturas": {
+      "painel-contratos": "Dashboard in blue and yellow, in Portuguese: total contracts, annual value, monthly value and contracts ending within 90 days at the top; below, charts by campus, year and category.",
       "clima-teresina": "Dashboard home screen in dark theme, in Portuguese: the question \"Is Teresina hotter?\", the trend in daily highs per decade and a band of colored stripes, one per month.",
-      "guia-bcc": "Guide home screen in dark theme, in Portuguese: headline, search field, chat button and a card with the version and the number of answers."
+      "guia-bcc": "Guide home screen in dark theme, in Portuguese: headline, search field, chat button and a card with the version and the number of answers.",
+      "banco-de-horas": "Sample screen with fictitious data, in Portuguese: the actual balance in large digits, next to the balance the intranet shows, and a summary of the period beside it."
     },
     "habilidades": "Skills",
     "formacao": "Education",
@@ -56,6 +62,8 @@
     "idiomas": "Languages",
     "contato": "Contact",
     "contato_texto": "Get in touch through one of these channels.",
+    "curriculo": "Résumé",
+    "baixar_curriculo": "Download résumé (PDF)",
     "tecnologias": "Technologies",
     "local": "Location",
     "disponibilidade": "Availability",

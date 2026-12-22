@@ -7,12 +7,14 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
+import { deflateSync } from 'node:zlib';
 import { PERMITIDOS } from '../conteudo/validar.mjs';
 import { conferirPagina, verificar as acessibilidade } from './acessibilidade.mjs';
 import { arquivosVersionaveis, RAIZ } from './apoio.mjs';
+import { registrar, textosDoPdf } from './curriculo.mjs';
 import { conferir, enderecosExternos } from './links-externos.mjs';
 import { verificar as linksInternos } from './links-internos.mjs';
-import { verificar as privacidade } from './privacidade.mjs';
+import { CURRICULOS, REGISTRO, verificar as privacidade } from './privacidade.mjs';
 
 const copia = mkdtempSync(join(tmpdir(), 'verificacoes-'));
 after(() => rmSync(copia, { recursive: true, force: true, maxRetries: 5 }));
@@ -89,11 +91,100 @@ describe('privacidade', () => {
   });
 
   test('recusa binário que não consegue ler', () => {
-    assert.match(com('curriculo.pdf', () => '%PDF\0', privacidade).join(), /curriculo\.pdf: arquivo binário/);
+    assert.match(com('curriculo.pdf', () => '%PDF\0', privacidade).join(), /curriculo\.pdf: PDF não autorizado/);
+    assert.match(com('dados.bin', () => 'x\0', privacidade).join(), /dados\.bin: arquivo binário/);
+  });
+
+  test('recusa currículo alterado ou sem registro', () => {
+    assert.match(com(CURRICULOS[0], (texto) => `${texto}\n`, privacidade).join(), /PDF diferente do registrado/);
+    assert.equal(com(REGISTRO, () => '{}\n', privacidade).length, 2);
   });
 
   test('não lê o que o Git ignora', () => {
     assert.deepEqual(com('materiais/saida/x.md', () => DADOS.CPF[0], privacidade), []);
+  });
+});
+
+describe('registro do currículo', () => {
+  const telefone = juntar('(8', '6) 9', '8765', '-4321');
+  // PDF mínimo, de uma ou mais páginas, com um link.
+  function criarPdf({ texto = 'Nome', titulo = 'Curriculo', link = 'https://github.com/guidesiderio', paginas = 1 }) {
+    const literal = (t) => `(${t.replace(/[()\\]/g, '\\$&')})`;
+    const conteudo = `BT /F1 12 Tf 50 700 Td ${literal(texto)} Tj ET`;
+    const objetos = [
+      '<</Type/Catalog/Pages 2 0 R>>',
+      `<</Type/Pages/Count ${paginas}/Kids[${'3 0 R '.repeat(paginas)}]>>`,
+      '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Annots[6 0 R]/Resources<</Font<</F1 5 0 R>>>>>>',
+      `<</Length ${conteudo.length}>>\nstream\n${conteudo}\nendstream`,
+      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>',
+      `<</Type/Annot/Subtype/Link/Rect[0 0 9 9]/A<</S/URI/URI${literal(link)}>>>>`,
+      `<</Title${literal(titulo)}>>`,
+    ];
+    let pdf = '%PDF-1.5\n';
+    const posicoes = objetos.map((objeto, i) => {
+      const posicao = pdf.length;
+      pdf += `${i + 1} 0 obj\n${objeto}\nendobj\n`;
+      return `${String(posicao).padStart(10, '0')} 00000 n \n`;
+    });
+    const fim = pdf.length;
+    return `${pdf}xref\n0 8\n0000000000 65535 f \n${posicoes.join('')}trailer\n<</Size 8/Root 1 0 R/Info 7 0 R>>\nstartxref\n${fim}\n%%EOF\n`;
+  }
+  const falta = ['pdftotext', 'pdfinfo'].find((p) => spawnSync(p, ['-v']).error);
+  const skip = falta ? `${falta} não instalado` : false;
+  const registroAtual = () => readFileSync(join(copia, REGISTRO), 'utf8');
+
+  test('os PDFs atuais passam e o registro não muda', { skip }, () => {
+    const antes = JSON.parse(registroAtual());
+    assert.deepEqual(registrar(copia).erros, []);
+    assert.deepEqual(JSON.parse(registroAtual()), antes);
+  });
+
+  test('um PDF novo e correto é registrado', { skip }, () => {
+    const antes = registroAtual();
+    try {
+      assert.deepEqual(com(CURRICULOS[0], () => criarPdf({}), (raiz) => {
+        assert.deepEqual(registrar(raiz).erros, []);
+        return privacidade(raiz);
+      }), []);
+    } finally {
+      writeFileSync(join(copia, REGISTRO), antes);
+    }
+  });
+
+  const CASOS = {
+    'telefone no texto': [{ texto: telefone }, /: texto: contém telefone/],
+    'telefone nos metadados': [{ titulo: telefone }, /: metadados: contém telefone/],
+    'telefone no link': [{ link: `tel:${telefone}` }, /: links e campos: contém telefone/],
+    'telefone de exemplo, só com zeros': [{ texto: '+55 00 00000-0000' }, /: texto: contém telefone/],
+    'duas páginas': [{ paginas: 2 }, /tem 2 páginas/],
+    'PDF sem texto': [{ texto: '' }, /não tem texto/],
+  };
+  for (const [nome, [dados, mensagem]] of Object.entries(CASOS)) {
+    test(`recusa ${nome} e não grava`, { skip }, () => {
+      const antes = registroAtual();
+      const erros = com(CURRICULOS[1], () => criarPdf(dados), registrar);
+      assert.match(erros.join('\n'), mensagem);
+      assert.ok(!erros.join().includes(telefone), 'a mensagem repete o dado');
+      assert.equal(registroAtual(), antes);
+    });
+  }
+
+  test('sem pdftotext o registro falha com mensagem clara', () => {
+    const { status, stderr } = spawnSync(process.execPath, [join(copia, 'verificacoes/curriculo.mjs'), '--registrar'], {
+      cwd: copia, env: { PATH: '' }, encoding: 'utf8',
+    });
+    assert.equal(status, 1);
+    assert.match(stderr, /pdftotext não encontrado/);
+  });
+
+  test('lê link dentro de fluxo comprimido, com escape e em hexadecimal', () => {
+    const uri = `tel:${telefone}`;
+    const comEscape = uri.replace(/[()]/g, '\\$&').replace('8', '\\070');
+    const objetos = `1 0 2 60 <</S/URI/URI(${comEscape})>> <</S/URI/URI <${Buffer.from(uri).toString('hex')}>>>`;
+    const fluxo = (dados) => Buffer.concat([Buffer.from('1 0 obj\n<</Type/ObjStm/Filter/FlateDecode>>\nstream\n'), dados, Buffer.from('\nendstream\nendobj\n')]);
+    assert.deepEqual(textosDoPdf(fluxo(deflateSync(objetos))), [uri, uri]);
+    assert.throws(() => textosDoPdf(fluxo(Buffer.from('nada'))), /não pode ser descomprimido/);
+    assert.throws(() => textosDoPdf(Buffer.from('trailer <</Encrypt 9 0 R>>')), /senha/);
   });
 });
 
