@@ -179,9 +179,9 @@ const linkComContexto = (link, nome) =>
 const tecnologias = (r, itens) =>
   html`<p class="tecnologias"><span class="so-leitor">${r.tecnologias}: </span>${itens.join(' · ')}</p>`;
 
-const linkDoCurriculo = (base, chave, conteudo) => {
+const linkDoCurriculo = (base, chave, conteudo, langDoTexto) => {
   const { lang, curriculo } = PAGINAS[chave];
-  return html`<a href="${base}assets/${curriculo}" lang="${lang}" hreflang="${lang}" type="application/pdf" download>${conteudo}</a>`;
+  return html`<a href="${base}assets/${curriculo}"${langDoTexto && html` lang="${langDoTexto}"`} hreflang="${lang}" type="application/pdf" download>${conteudo}</a>`;
 };
 
 // Largura e altura ficam no cabeçalho do WebP comum (VP8). O formato estendido, que aceita metadados, é recusado.
@@ -300,7 +300,7 @@ ${secoes.map(([id, nome]) => html`<li><a href="#${id}">${nome}</a></li>
 </nav>
 <ul class="links">
 ${c.links.map((l) => html`<li>${linkDeContato(l, l.rotulo)}</li>
-`)}<li class="baixar">${linkDoCurriculo(base, chave, r.baixar_curriculo)}</li>
+`)}<li class="baixar">${linkDoCurriculo(base, chave, r.baixar_curriculo, PAGINAS[chave].lang)}</li>
 </ul>
 </div>
 </header>
@@ -401,8 +401,12 @@ ${c.idiomas.map((x) => html`<li>${x.nome} <span>${x.nivel}</span></li>
 <p class="descricao">${r.contato_texto}</p>
 <ul>
 ${c.links.map((l) => html`<li>${linkDeContato(l, html`<span>${l.rotulo}</span> <span>${l.url.replace(/^mailto:|^https?:\/\/(www\.)?|\/$/g, '')}</span>`)}</li>
-`)}${[chave, chave === 'pt' ? 'en' : 'pt'].map((i) => html`<li class="baixar">${linkDoCurriculo(base, i, html`<span>${rotulos[i].curriculo}</span> <span>${rotulos[i].baixar_curriculo}</span>`)}</li>
-`)}</ul>
+`)}<li class="baixar"><span>${r.curriculo}</span>
+<div>
+${[chave, chave === 'pt' ? 'en' : 'pt'].map((i) => html`${linkDoCurriculo(base, i, html`${r.curriculo_idiomas[i]}<span class="so-leitor">: ${r.curriculo}</span>`)}
+`)}</div>
+</li>
+</ul>
 </footer>
 </div>
 </body>

@@ -145,16 +145,21 @@ test('cada captura tem texto alternativo nos dois idiomas, arquivo leve e tamanh
 test('cada página oferece o currículo do seu idioma no topo e os dois no contato', () => {
   const saida = join(pasta, 'curriculo');
   assert.equal(gerar(join(import.meta.dirname, 'exemplo'), saida).status, 0);
-  const PT = ['curriculo-guilherme-desiderio.pdf', 'pt-BR', 'Baixar currículo (PDF)'];
-  const EN = ['resume-guilherme-desiderio.pdf', 'en', 'Download résumé (PDF)'];
-  for (const [arquivo, base, esperados] of [['index.html', './', [PT, PT, EN]], ['en/index.html', '../', [EN, EN, PT]]]) {
-    const links = readFileSync(join(saida, arquivo), 'utf8').match(/<li class="baixar">.*?<\/li>/g);
-    assert.equal(links.length, 3);
-    esperados.forEach(([pdf, lang, texto], i) => {
-      assert.ok(links[i].includes(`<a href="${base}assets/curriculo/${pdf}" lang="${lang}" hreflang="${lang}" type="application/pdf" download>`), links[i]);
-      assert.ok(links[i].includes(texto), links[i]);
-      assert.ok(existsSync(join(saida, 'assets/curriculo', pdf)));
-    });
+  const PT = ['curriculo-guilherme-desiderio.pdf', 'pt-BR'];
+  const EN = ['resume-guilherme-desiderio.pdf', 'en'];
+  const paginas = [
+    ['index.html', './', 'Currículo', 'Baixar currículo (PDF)', [[...PT, 'Português (PDF)'], [...EN, 'Inglês (PDF)']]],
+    ['en/index.html', '../', 'Résumé', 'Download résumé (PDF)', [[...EN, 'English (PDF)'], [...PT, 'Portuguese (PDF)']]],
+  ];
+  for (const [arquivo, base, rotulo, baixar, contato] of paginas) {
+    const link = ([pdf, idioma], conteudo, lang = '') =>
+      `<a href="${base}assets/curriculo/${pdf}"${lang} hreflang="${idioma}" type="application/pdf" download>${conteudo}</a>`;
+    const linhas = readFileSync(join(saida, arquivo), 'utf8').match(/<li class="baixar">.*?<\/li>/gs);
+    assert.deepEqual(linhas, [
+      `<li class="baixar">${link(contato[0], baixar, ` lang="${contato[0][1]}"`)}</li>`,
+      `<li class="baixar"><span>${rotulo}</span>\n<div>\n${contato.map((c) => `${link(c, `${c[2]}<span class="so-leitor">: ${rotulo}</span>`)}\n`).join('')}</div>\n</li>`,
+    ]);
+    for (const [pdf] of contato) assert.ok(existsSync(join(saida, 'assets/curriculo', pdf)));
   }
 });
 

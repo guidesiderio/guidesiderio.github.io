@@ -174,6 +174,11 @@ article .origem, article .descricao { margin-top: 0.125rem; }
 #contato a span { display: block; }
 #contato a span:first-child { font-weight: 590; }
 #contato a span + span { color: var(--secundario); }
+/* Currículo: um rótulo e dois links, na mesma coluna dos outros valores */
+#contato .baixar > span { display: block; padding-top: 0.75rem; color: var(--texto); font-weight: 590; }
+#contato .baixar > div { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+#contato .baixar a { display: block; padding-block: 0.25rem 1rem; color: var(--secundario); }
+#contato .baixar a:hover { background: none; color: var(--destaque); }
 
 /* Página não encontrada */
 .erro main { display: grid; gap: 2.5rem; width: min(100% - 2.5rem, 42rem); margin-inline: auto; padding-block: 6rem; }
@@ -181,7 +186,8 @@ article .origem, article .descricao { margin-top: 0.125rem; }
 .erro p { margin-top: 0.5rem; }
 
 @media print, (min-width: 40rem) {
-  .item, #contato a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .item, #contato a, #contato .baixar { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  #contato .baixar a { padding-block: 0.75rem; }
   .quando { margin: 0; line-height: 1.5rem; }
   .quando span { display: block; line-height: 1.25rem; padding-block: 0.125rem; }
   .quando span + span { padding-top: 0; }
@@ -233,7 +239,7 @@ article .origem, article .descricao { margin-top: 0.125rem; }
   :root { --secundario: #222; --apagado: #444; --linha: #ccc; }
   body { font-size: 9.5pt; line-height: 1.45; }
   .pagina { display: block; width: 100%; padding: 0; }
-  .pular, .idiomas, .secoes, .lateral .links, .baixar, .captura { display: none; }
+  .pular, .idiomas, .secoes, .lateral .links, #contato .baixar, .captura { display: none; }
   .foto { float: right; }
   h1 { margin: 0; font-size: 20pt; }
   .resumo { margin-top: 12pt; font-size: 10pt; line-height: 1.5; }
