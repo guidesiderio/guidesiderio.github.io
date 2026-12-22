@@ -149,7 +149,7 @@ test('cada página oferece o currículo do seu idioma no topo e os dois no conta
   const EN = ['resume-guilherme-desiderio.pdf', 'en'];
   const paginas = [
     ['index.html', './', 'Currículo', 'Baixar currículo (PDF)', [[...PT, 'Português (PDF)'], [...EN, 'Inglês (PDF)']]],
-    ['en/index.html', '../', 'Résumé', 'Download résumé (PDF)', [[...EN, 'English (PDF)'], [...PT, 'Portuguese (PDF)']]],
+    ['en/index.html', '../', 'Resume', 'Download resume (PDF)', [[...EN, 'English (PDF)'], [...PT, 'Portuguese (PDF)']]],
   ];
   for (const [arquivo, base, rotulo, baixar, contato] of paginas) {
     const link = ([pdf, idioma], conteudo, lang = '') =>
