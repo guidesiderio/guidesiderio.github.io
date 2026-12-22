@@ -6,3 +6,11 @@
 # Arquivos temporários de verificação
 full-page-check.png
 snapshot-check.md
+# Prévia local do site gerado
+.previa/
+
+# Currículo e textos gerados: podem conter telefone
+materiais/saida/
+
+# Material de consulta local
+.referencia/

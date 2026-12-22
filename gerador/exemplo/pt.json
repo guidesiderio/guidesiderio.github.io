@@ -1,0 +1,252 @@
+{
+  "idioma": "pt-BR",
+  "seo": {
+    "titulo": "Pessoa Oliveira de Exemplo | Engenharia de dados",
+    "descricao": "Página de exemplo com textos fictícios, usada para testar o gerador do site."
+  },
+  "perfil": {
+    "nome": "Pessoa Oliveira de Exemplo",
+    "titulo": "Engenharia de dados e IA (exemplo)",
+    "resumo": [
+      "Texto de exemplo. Este parágrafo ocupa o lugar do resumo real e descreve, em duas ou três frases, a área de atuação, as ferramentas usadas e o tipo de problema resolvido.",
+      "Segundo parágrafo de exemplo, com a formação em andamento e o tipo de vaga procurada."
+    ],
+    "local": "Cidade de Exemplo, Brasil",
+    "disponibilidade": "Vaga remota (exemplo)"
+  },
+  "links": [
+    {
+      "rotulo": "LinkedIn",
+      "url": "https://example.com/in/exemplo"
+    },
+    {
+      "rotulo": "GitHub",
+      "url": "https://example.com/exemplo"
+    },
+    {
+      "rotulo": "E-mail",
+      "url": "mailto:pessoa@example.com"
+    }
+  ],
+  "experiencias": [
+    {
+      "id": "experiencia-exemplo-1",
+      "cargo": "Estágio em Dados e BI (exemplo)",
+      "organizacao": "Organização de Exemplo",
+      "inicio": "2025-10",
+      "fim": null,
+      "local": "Cidade de Exemplo, presencial",
+      "itens": [
+        "Item de exemplo: desenvolve painéis ligados a um banco PostgreSQL, da extração à publicação.",
+        "Item de exemplo: revisa consultas SQL e documenta as regras de cálculo com a área usuária.",
+        "Item de exemplo: participa do planejamento e da manutenção dos projetos."
+      ]
+    },
+    {
+      "id": "experiencia-exemplo-2",
+      "cargo": "Estágio em Análise de Dados (exemplo)",
+      "organizacao": "Instituto Fictício de Pesquisa",
+      "inicio": "2026-03",
+      "fim": "2026-07",
+      "local": "Cidade de Exemplo, híbrido",
+      "itens": [
+        "Item de exemplo: criou um painel de gestão a partir de planilhas fictícias.",
+        "Item de exemplo: apresentou o resultado à direção fictícia."
+      ]
+    }
+  ],
+  "entregas": [
+    {
+      "id": "entrega-exemplo-1",
+      "nome": "Painel de exemplo para contratos",
+      "organizacao": "Organização de Exemplo",
+      "ano": 2026,
+      "tecnologias": [
+        "SQL",
+        "PostgreSQL",
+        "Qlik Sense"
+      ],
+      "problema": "Texto de exemplo. A equipe reunia os números em planilhas separadas, e o fechamento do mês levava dias.",
+      "solucao": "Texto de exemplo. Consultas em SQL extraem os registros, uma etapa de limpeza trata nomes e datas, e o modelo em estrela alimenta o painel com atualização diária.",
+      "resultado": "Texto de exemplo: 1.234 registros fictícios em um só painel, com atualização diária em vez de mensal.",
+      "link": {
+        "rotulo": "Ver painel",
+        "url": "https://example.com/painel"
+      }
+    },
+    {
+      "id": "entrega-exemplo-2",
+      "nome": "Rotina de carga fictícia com validação de dados de várias origens",
+      "organizacao": "Organização de Exemplo",
+      "ano": 2026,
+      "tecnologias": [
+        "Python",
+        "PostgreSQL",
+        "Airflow",
+        "Docker"
+      ],
+      "problema": "Texto de exemplo. A equipe reunia os números em planilhas separadas, e o fechamento do mês levava dias. Teste de escape: valor < 10 & origem \"A\" ou 'B'.",
+      "solucao": "Texto de exemplo. Consultas em SQL extraem os registros, uma etapa de limpeza trata nomes e datas, e o modelo em estrela alimenta o painel com atualização diária.",
+      "resultado": "Texto de exemplo: a carga fictícia passou de 40 para 6 minutos e recusa linhas fora do padrão.",
+      "link": null
+    },
+    {
+      "id": "entrega-exemplo-3",
+      "nome": "Modelo de dados de exemplo",
+      "organizacao": "Instituto Fictício de Pesquisa",
+      "ano": 2025,
+      "tecnologias": [
+        "SQL",
+        "dbt"
+      ],
+      "problema": "Texto de exemplo. A equipe reunia os números em planilhas separadas, e o fechamento do mês levava dias.",
+      "solucao": "Texto de exemplo. Consultas em SQL extraem os registros, uma etapa de limpeza trata nomes e datas, e o modelo em estrela alimenta o painel com atualização diária.",
+      "resultado": "Texto de exemplo: 12 relatórios fictícios passaram a usar as mesmas definições.",
+      "link": null
+    },
+    {
+      "id": "entrega-exemplo-4",
+      "nome": "Assistente de busca fictício",
+      "organizacao": "Instituto Fictício de Pesquisa",
+      "ano": 2025,
+      "tecnologias": [
+        "Python",
+        "FastAPI",
+        "pgvector",
+        "LLM"
+      ],
+      "problema": "Texto de exemplo. A equipe reunia os números em planilhas separadas, e o fechamento do mês levava dias.",
+      "solucao": "Texto de exemplo. Consultas em SQL extraem os registros, uma etapa de limpeza trata nomes e datas, e o modelo em estrela alimenta o painel com atualização diária.",
+      "resultado": "Texto de exemplo: respostas com a fonte citada em 90% das 200 perguntas fictícias de teste.",
+      "link": {
+        "rotulo": "Ver código",
+        "url": "https://example.com/codigo"
+      }
+    }
+  ],
+  "metodo": {
+    "titulo": "Método de exemplo",
+    "passos": [
+      {
+        "titulo": "Entender a pergunta",
+        "texto": "Texto de exemplo: registrar quem usa o dado e qual decisão depende dele."
+      },
+      {
+        "titulo": "Conferir a origem",
+        "texto": "Texto de exemplo: medir campos vazios, repetidos e fora do formato."
+      },
+      {
+        "titulo": "Modelar e carregar",
+        "texto": "Texto de exemplo: separar fatos e dimensões e automatizar a carga."
+      },
+      {
+        "titulo": "Validar com quem usa",
+        "texto": "Texto de exemplo: comparar o total com a fonte e corrigir as diferenças."
+      }
+    ]
+  },
+  "projetos": [
+    {
+      "id": "projeto-exemplo-1",
+      "nome": "Projeto de exemplo com dados abertos",
+      "ano": 2026,
+      "tecnologias": [
+        "Python",
+        "DuckDB",
+        "Streamlit"
+      ],
+      "descricao": "Texto de exemplo: baixa arquivos públicos fictícios, trata os campos e mostra o resultado em uma aplicação web.",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://example.com/p1"
+        },
+        {
+          "rotulo": "Aplicação",
+          "url": "https://example.com/p1/app"
+        }
+      ]
+    },
+    {
+      "id": "projeto-exemplo-2",
+      "nome": "Biblioteca fictícia",
+      "ano": 2025,
+      "tecnologias": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "descricao": "Texto de exemplo: converte tabelas entre formatos e aponta as linhas com erro.",
+      "links": [
+        {
+          "rotulo": "Código",
+          "url": "https://example.com/p2"
+        }
+      ]
+    }
+  ],
+  "habilidades": [
+    {
+      "grupo": "Linguagens",
+      "itens": [
+        "SQL",
+        "Python",
+        "TypeScript"
+      ]
+    },
+    {
+      "grupo": "Engenharia de dados",
+      "itens": [
+        "PostgreSQL",
+        "Airflow",
+        "dbt",
+        "DuckDB",
+        "modelagem dimensional"
+      ]
+    },
+    {
+      "grupo": "Visualização",
+      "itens": [
+        "Qlik Sense",
+        "Looker Studio",
+        "Power BI"
+      ]
+    },
+    {
+      "grupo": "IA",
+      "itens": [
+        "RAG",
+        "pgvector",
+        "avaliação de respostas"
+      ]
+    }
+  ],
+  "formacao": [
+    {
+      "curso": "Bacharelado em Curso de Exemplo",
+      "instituicao": "Universidade Fictícia",
+      "inicio": "2023-03",
+      "fim": "2027.1",
+      "previsao": true
+    }
+  ],
+  "certificacoes": [
+    {
+      "nome": "Certificado de Exemplo em SQL",
+      "emissor": "Escola Fictícia"
+    },
+    {
+      "nome": "Certificado de Exemplo em Python",
+      "emissor": "Escola Fictícia"
+    }
+  ],
+  "idiomas": [
+    {
+      "nome": "Português",
+      "nivel": "Nativo"
+    },
+    {
+      "nome": "Inglês",
+      "nivel": "Nível de exemplo"
+    }
+  ]
+}

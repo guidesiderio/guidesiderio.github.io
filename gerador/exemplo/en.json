@@ -1,0 +1,252 @@
+{
+  "idioma": "en",
+  "seo": {
+    "titulo": "Pessoa Oliveira de Exemplo | Data engineering",
+    "descricao": "Sample page with fictional text, used to test the site generator."
+  },
+  "perfil": {
+    "nome": "Pessoa Oliveira de Exemplo",
+    "titulo": "Data and AI engineering (sample)",
+    "resumo": [
+      "Sample text. This paragraph stands in for the real summary and describes, in two or three sentences, the field, the tools used and the kind of problem solved.",
+      "Second sample paragraph, with the degree in progress and the kind of role sought."
+    ],
+    "local": "Sample City, Brazil",
+    "disponibilidade": "Remote role (sample)"
+  },
+  "links": [
+    {
+      "rotulo": "LinkedIn",
+      "url": "https://example.com/in/exemplo"
+    },
+    {
+      "rotulo": "GitHub",
+      "url": "https://example.com/exemplo"
+    },
+    {
+      "rotulo": "Email",
+      "url": "mailto:pessoa@example.com"
+    }
+  ],
+  "experiencias": [
+    {
+      "id": "experiencia-exemplo-1",
+      "cargo": "Data and BI Intern (sample)",
+      "organizacao": "Sample Organization",
+      "inicio": "2025-10",
+      "fim": null,
+      "local": "Sample City, on site",
+      "itens": [
+        "Sample item: builds dashboards on a PostgreSQL database, from extraction to publishing.",
+        "Sample item: reviews SQL queries and documents calculation rules with the business team.",
+        "Sample item: takes part in project planning and maintenance."
+      ]
+    },
+    {
+      "id": "experiencia-exemplo-2",
+      "cargo": "Data Analysis Intern (sample)",
+      "organizacao": "Fictional Research Institute",
+      "inicio": "2026-03",
+      "fim": "2026-07",
+      "local": "Sample City, hybrid",
+      "itens": [
+        "Sample item: built a management dashboard from fictional spreadsheets.",
+        "Sample item: presented the result to a fictional board."
+      ]
+    }
+  ],
+  "entregas": [
+    {
+      "id": "entrega-exemplo-1",
+      "nome": "Sample contracts dashboard",
+      "organizacao": "Sample Organization",
+      "ano": 2026,
+      "tecnologias": [
+        "SQL",
+        "PostgreSQL",
+        "Qlik Sense"
+      ],
+      "problema": "Sample text. The team gathered the numbers in separate spreadsheets, and closing the month took days.",
+      "solucao": "Sample text. SQL queries extract the records, a cleaning step handles names and dates, and a star schema feeds the dashboard with a daily refresh.",
+      "resultado": "Sample text: 1,234 fictional records in one dashboard, refreshed daily instead of monthly.",
+      "link": {
+        "rotulo": "View dashboard",
+        "url": "https://example.com/painel"
+      }
+    },
+    {
+      "id": "entrega-exemplo-2",
+      "nome": "Fictional load routine with data validation across several sources",
+      "organizacao": "Sample Organization",
+      "ano": 2026,
+      "tecnologias": [
+        "Python",
+        "PostgreSQL",
+        "Airflow",
+        "Docker"
+      ],
+      "problema": "Sample text. The team gathered the numbers in separate spreadsheets, and closing the month took days. Escape test: value < 10 & source \"A\" or 'B'.",
+      "solucao": "Sample text. SQL queries extract the records, a cleaning step handles names and dates, and a star schema feeds the dashboard with a daily refresh.",
+      "resultado": "Sample text: the fictional load went from 40 to 6 minutes and rejects malformed rows.",
+      "link": null
+    },
+    {
+      "id": "entrega-exemplo-3",
+      "nome": "Sample data model",
+      "organizacao": "Fictional Research Institute",
+      "ano": 2025,
+      "tecnologias": [
+        "SQL",
+        "dbt"
+      ],
+      "problema": "Sample text. The team gathered the numbers in separate spreadsheets, and closing the month took days.",
+      "solucao": "Sample text. SQL queries extract the records, a cleaning step handles names and dates, and a star schema feeds the dashboard with a daily refresh.",
+      "resultado": "Sample text: 12 fictional reports now share the same definitions.",
+      "link": null
+    },
+    {
+      "id": "entrega-exemplo-4",
+      "nome": "Fictional search assistant",
+      "organizacao": "Fictional Research Institute",
+      "ano": 2025,
+      "tecnologias": [
+        "Python",
+        "FastAPI",
+        "pgvector",
+        "LLM"
+      ],
+      "problema": "Sample text. The team gathered the numbers in separate spreadsheets, and closing the month took days.",
+      "solucao": "Sample text. SQL queries extract the records, a cleaning step handles names and dates, and a star schema feeds the dashboard with a daily refresh.",
+      "resultado": "Sample text: answers cite their source in 90% of 200 fictional test questions.",
+      "link": {
+        "rotulo": "View code",
+        "url": "https://example.com/codigo"
+      }
+    }
+  ],
+  "metodo": {
+    "titulo": "Sample method",
+    "passos": [
+      {
+        "titulo": "Understand the question",
+        "texto": "Sample text: record who uses the data and which decision depends on it."
+      },
+      {
+        "titulo": "Check the source",
+        "texto": "Sample text: measure empty, duplicated and malformed fields."
+      },
+      {
+        "titulo": "Model and load",
+        "texto": "Sample text: separate facts and dimensions and automate the load."
+      },
+      {
+        "titulo": "Validate with users",
+        "texto": "Sample text: compare totals with the source and fix the differences."
+      }
+    ]
+  },
+  "projetos": [
+    {
+      "id": "projeto-exemplo-1",
+      "nome": "Sample open data project",
+      "ano": 2026,
+      "tecnologias": [
+        "Python",
+        "DuckDB",
+        "Streamlit"
+      ],
+      "descricao": "Sample text: downloads fictional public files, cleans the fields and shows the result in a web application.",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://example.com/p1"
+        },
+        {
+          "rotulo": "Application",
+          "url": "https://example.com/p1/app"
+        }
+      ]
+    },
+    {
+      "id": "projeto-exemplo-2",
+      "nome": "Fictional library",
+      "ano": 2025,
+      "tecnologias": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "descricao": "Sample text: converts tables between formats and points out rows with errors.",
+      "links": [
+        {
+          "rotulo": "Code",
+          "url": "https://example.com/p2"
+        }
+      ]
+    }
+  ],
+  "habilidades": [
+    {
+      "grupo": "Languages and queries",
+      "itens": [
+        "SQL",
+        "Python",
+        "TypeScript"
+      ]
+    },
+    {
+      "grupo": "Data engineering",
+      "itens": [
+        "PostgreSQL",
+        "Airflow",
+        "dbt",
+        "DuckDB",
+        "dimensional modeling"
+      ]
+    },
+    {
+      "grupo": "Visualization",
+      "itens": [
+        "Qlik Sense",
+        "Looker Studio",
+        "Power BI"
+      ]
+    },
+    {
+      "grupo": "AI",
+      "itens": [
+        "RAG",
+        "pgvector",
+        "answer evaluation"
+      ]
+    }
+  ],
+  "formacao": [
+    {
+      "curso": "BSc in Sample Studies",
+      "instituicao": "Fictional University",
+      "inicio": "2023-03",
+      "fim": "2027.1",
+      "previsao": true
+    }
+  ],
+  "certificacoes": [
+    {
+      "nome": "Sample SQL Certificate",
+      "emissor": "Fictional School"
+    },
+    {
+      "nome": "Sample Python Certificate",
+      "emissor": "Fictional School"
+    }
+  ],
+  "idiomas": [
+    {
+      "nome": "Portuguese",
+      "nivel": "Native"
+    },
+    {
+      "nome": "English",
+      "nivel": "Sample level"
+    }
+  ]
+}

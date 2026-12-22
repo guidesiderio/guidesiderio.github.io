@@ -1,0 +1,174 @@
+{
+  "idioma": "pt-BR",
+  "seo": {
+    "titulo": "Guilherme Desidério | Engenharia de Dados e IA",
+    "descricao": "Portfólio de Guilherme Desidério, estagiário de Dados & BI no TJ-PI e estudante de Ciência da Computação na UFPI. SQL, PostgreSQL, Python e Qlik Sense."
+  },
+  "perfil": {
+    "nome": "Guilherme Oliveira Desidério",
+    "titulo": "Engenharia de Dados e IA",
+    "resumo": [
+      "Sou estagiário de Dados & BI no Tribunal de Justiça do Estado do Piauí (TJ-PI) desde outubro de 2025. Desenvolvo painéis em Qlik Sense sobre PostgreSQL e respondo pela camada de dados: extração, saneamento, transformação e carga.",
+      "Curso Ciência da Computação na Universidade Federal do Piauí (UFPI), com formatura prevista para o segundo semestre de 2027. Meu foco é engenharia de dados e IA."
+    ],
+    "local": "Teresina, Piauí",
+    "disponibilidade": "Aceito trabalho remoto"
+  },
+  "links": [
+    { "rotulo": "LinkedIn", "url": "https://www.linkedin.com/in/guidesiderio/" },
+    { "rotulo": "GitHub", "url": "https://github.com/guidesiderio" },
+    { "rotulo": "E-mail", "url": "mailto:guilhermedesiderio23@gmail.com" }
+  ],
+  "experiencias": [
+    {
+      "id": "tjpi",
+      "cargo": "Estagiário de Dados & BI",
+      "organizacao": "Tribunal de Justiça do Estado do Piauí (TJ-PI)",
+      "inicio": "2025-10",
+      "fim": null,
+      "local": "Teresina, Piauí",
+      "itens": [
+        "Entreguei 5 painéis em Qlik Sense sobre PostgreSQL, todos aceitos ou homologados pelas áreas solicitantes.",
+        "Entre eles estão os da Lotação Paradigma, da Política Antimanicomial e de Distribuição do 2º Grau.",
+        "Respondo pela camada de dados: extração, saneamento, transformação e carga.",
+        "Mantenho um repositório Git com mais de 150 consultas SQL e scripts de carga, dicionário de dados e testes automáticos."
+      ]
+    },
+    {
+      "id": "prad-ufpi",
+      "cargo": "Estagiário de Dados & BI",
+      "organizacao": "Pró-Reitoria de Administração (PRAD), Universidade Federal do Piauí (UFPI)",
+      "inicio": "2026-03",
+      "fim": "2026-07",
+      "local": "Teresina, Piauí",
+      "itens": [
+        "Fiz o primeiro painel de BI da universidade, o Painel de Contratos, em Looker Studio.",
+        "O painel é público e está no site da UFPI."
+      ]
+    }
+  ],
+  "entregas": [
+    {
+      "id": "lotacao-paradigma",
+      "nome": "Painel da Lotação Paradigma",
+      "organizacao": "TJ-PI",
+      "ano": 2026,
+      "tecnologias": ["Qlik Sense", "PostgreSQL"],
+      "problema": "Comparar a lotação real de cada unidade do tribunal com a lotação ideal.",
+      "solucao": "O painel classifica 331 unidades em urgente, déficit, adequada ou excesso e mostra a situação em um mapa por comarca.",
+      "resultado": "Usado pela alta administração do tribunal.",
+      "link": null
+    },
+    {
+      "id": "politica-antimanicomial",
+      "nome": "Painel da Política Antimanicomial",
+      "organizacao": "TJ-PI",
+      "ano": 2026,
+      "tecnologias": ["Qlik Sense"],
+      "problema": "Acompanhar as medidas de segurança, tema da Resolução CNJ 487/2023.",
+      "solucao": "Painel em Qlik Sense para o acompanhamento dessas medidas.",
+      "resultado": "Entregue 13 dias antes do prazo e aceito pela Corregedoria sem pedido de ajuste.",
+      "link": null
+    },
+    {
+      "id": "distribuicao-2-grau",
+      "nome": "Painel de Distribuição do 2º Grau",
+      "organizacao": "TJ-PI",
+      "ano": 2026,
+      "tecnologias": ["Qlik Sense", "PostgreSQL"],
+      "problema": "O sistema de origem não guarda o histórico diário da distribuição de processos no 2º grau.",
+      "solucao": "Extratores incrementais registram os dados de cada dia e alimentam o painel.",
+      "resultado": "O histórico diário da distribuição passou a existir e pode ser consultado no painel.",
+      "link": null
+    },
+    {
+      "id": "painel-contratos",
+      "nome": "Painel de Contratos",
+      "organizacao": "PRAD/UFPI",
+      "ano": 2026,
+      "tecnologias": ["Looker Studio"],
+      "problema": "A universidade ainda não tinha um painel de BI.",
+      "solucao": "Painel em Looker Studio com os dados de contratos, publicado no site da UFPI.",
+      "resultado": "Primeiro painel de BI da universidade, aberto ao público.",
+      "link": { "rotulo": "Abrir o painel", "url": "https://ufpi.br/ccon/painel-contratos-ccon" }
+    }
+  ],
+  "metodo": {
+    "titulo": "Como eu trabalho",
+    "passos": [
+      {
+        "titulo": "Código versionado",
+        "texto": "As consultas SQL e os scripts de carga ficam em um repositório versionado, com dicionário de dados."
+      },
+      {
+        "titulo": "Checagens automáticas",
+        "texto": "Checagens automáticas conferem se o código segue as convenções do repositório."
+      },
+      {
+        "titulo": "Testes a cada alteração",
+        "texto": "Toda alteração nas consultas ou nos scripts passa por testes."
+      },
+      {
+        "titulo": "Validação na origem",
+        "texto": "Cada indicador é comparado com o resultado de uma consulta independente na base de origem."
+      }
+    ]
+  },
+  "projetos": [
+    {
+      "id": "clima-teresina",
+      "nome": "Clima de Teresina",
+      "ano": 2026,
+      "tecnologias": ["Python", "DuckDB", "Node.js"],
+      "descricao": "Pipeline e painel que investigam se Teresina está mais quente. Usa o histórico horário da estação automática do INMET na cidade, que começa em 2004, e tem coleta automática do clima atual.",
+      "links": [
+        { "rotulo": "Abrir o painel", "url": "https://clima-teresina.vercel.app" },
+        { "rotulo": "Código no GitHub", "url": "https://github.com/guidesiderio/clima-teresina" }
+      ]
+    },
+    {
+      "id": "guia-bcc",
+      "nome": "Guia do BCC/UFPI",
+      "ano": 2026,
+      "tecnologias": ["TypeScript", "Astro", "React"],
+      "descricao": "Site do meu TCC para alunos de Ciência da Computação da UFPI. Reúne mais de 90 respostas sobre as regras do curso, com a norma de origem, e tem um chat de IA que cita os trechos usados e diz \"não sei\" quando o guia não cobre o assunto. Também lê o histórico em PDF no próprio navegador e mostra o que falta para se formar.",
+      "links": [
+        { "rotulo": "Abrir o site", "url": "https://guia-bcc-ufpi.vercel.app" }
+      ]
+    },
+    {
+      "id": "banco-de-horas",
+      "nome": "Banco de Horas Real",
+      "ano": 2026,
+      "tecnologias": ["Python", "FastAPI", "PostgreSQL"],
+      "descricao": "Serviço web que recalcula o banco de horas a partir das batidas de ponto e mostra o saldo geral, por mês e por dia. É somente leitura: não registra ponto nem altera dados no sistema de origem.",
+      "links": [
+        { "rotulo": "Código no GitHub", "url": "https://github.com/guidesiderio/banco-de-horas-intranet" }
+      ]
+    }
+  ],
+  "habilidades": [
+    { "grupo": "Dados", "itens": ["SQL", "PostgreSQL", "DuckDB", "Airflow", "ETL"] },
+    { "grupo": "Programação e IA", "itens": ["Python", "FastAPI", "LangChain"] },
+    { "grupo": "BI", "itens": ["Qlik Sense", "Power BI", "Looker Studio"] },
+    { "grupo": "Ferramentas", "itens": ["Git", "Docker"] }
+  ],
+  "formacao": [
+    {
+      "curso": "Ciência da Computação",
+      "instituicao": "Universidade Federal do Piauí (UFPI)",
+      "inicio": "2022-02",
+      "fim": "2027.2",
+      "previsao": true
+    }
+  ],
+  "certificacoes": [
+    { "nome": "Fundamentos de Nuvem", "emissor": "AWS" },
+    { "nome": "SQL para Análise de Dados", "emissor": "Udemy" },
+    { "nome": "Inteligência Artificial e Computacional", "emissor": "FIAP" }
+  ],
+  "idiomas": [
+    { "nome": "Português", "nivel": "Nativo" },
+    { "nome": "Inglês", "nivel": "Intermediário" }
+  ]
+}

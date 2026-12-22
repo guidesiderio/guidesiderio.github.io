@@ -1,20 +1,48 @@
 # guidesiderio.github.io
 
-Este site foi descontinuado. O endereço continua no ar apenas com um aviso que aponta para o LinkedIn e o GitHub de **Guilherme Desidério**.
+Site pessoal de Guilherme Oliveira Desidério, em português e inglês: entregas, experiência, projetos, habilidades e formação.
 
-This site has been discontinued. The address stays live only with a notice pointing to Guilherme Desidério's LinkedIn and GitHub.
+- Português: https://guidesiderio.github.io/
+- Inglês: https://guidesiderio.github.io/en/
+
+O texto fica em dois arquivos JSON. Um gerador em Node 24, sem dependência npm, cria o HTML estático. O GitHub Pages publica a raiz da `main`.
+
+## Como atualizar
+
+1. Edite `conteudo/pt.json` e `conteudo/en.json`, com os mesmos itens nos dois.
+2. Gere as páginas e rode todas as verificações:
+
+```sh
+node gerador/gerar.mjs
+node verificacoes/tudo.mjs
+```
+
+3. Faça commit do conteúdo e dos arquivos gerados. O push na `main` publica o site.
+
+As regras completas estão em [AGENTS.md](AGENTS.md).
+
+## Como testar
+
+```sh
+node verificacoes/tudo.mjs
+```
+
+O comando roda o validador, os testes, a conferência das páginas geradas, a privacidade, os links internos e a acessibilidade básica. O GitHub Actions roda o mesmo comando em cada push na `main` e em cada pull request. Os links externos são conferidos uma vez por mês, ou com `node verificacoes/links-externos.mjs`.
+
+Para ver o site no computador, com Python instalado: `python -m http.server 8000` e abra http://localhost:8000.
 
 ## Estrutura
 
-- `index.html`: página de aviso (PT-BR/EN-US)
-- `404.html`: mesmo aviso, exibido pelo GitHub Pages em qualquer caminho antigo
-- `style.css`: estilos do aviso (design system "Technical Observer")
-- `script.js`: alternância PT/EN
-- `assets/icons/favicon.svg`: favicon
+| Caminho | Uso |
+| --- | --- |
+| `conteudo/` | Textos do site e o validador |
+| `gerador/gerar.mjs` | Cria as páginas; `--conteudo` e `--saida` mudam as pastas |
+| `gerador/rotulos.json` | Menu, títulos de seção e formatos de data |
+| `gerador/exemplo/` | Conteúdo fictício usado nos testes |
+| `materiais/` | Gera currículo e textos do LinkedIn e do GitHub a partir de `conteudo/`; veja [LEIAME.md](materiais/LEIAME.md) |
+| `verificacoes/` | Verificações locais e do GitHub Actions |
+| `assets/` | Estilo, foto, ícone, imagem de compartilhamento e fonte |
+| `index.html`, `en/`, `404.html`, `sitemap.xml`, `robots.txt` | Gerados: não edite à mão |
+| `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem passar pelo Jekyll |
 
-O portfólio anterior continua disponível no histórico do git.
-
-## Links
-
-- LinkedIn: [linkedin.com/in/guidesiderio](https://www.linkedin.com/in/guidesiderio/)
-- GitHub: [github.com/guidesiderio](https://github.com/guidesiderio)
+A fonte Archivo usa a licença SIL OFL 1.1, em `assets/fontes/OFL.txt`.
