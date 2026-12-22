@@ -119,6 +119,7 @@ export function curriculo(dados, idioma, contato = {}) {
   const tex = [
     '\\documentclass[10pt,a4paper]{article}',
     '\\usepackage[utf8]{inputenc}',
+    '\\usepackage{cmap}',
     '\\usepackage[T1]{fontenc}',
     '% Mesmo desenho da fonte padrão, em contorno: sem ela, "fi" e "ff" somem do texto extraído',
     '\\usepackage{lmodern}',

@@ -163,7 +163,6 @@
     }
   ],
   "certificacoes": [
-    { "nome": "Fundamentos de Nuvem", "emissor": "AWS" },
     { "nome": "SQL para Análise de Dados", "emissor": "Udemy" },
     { "nome": "Inteligência Artificial e Computacional", "emissor": "FIAP" }
   ],

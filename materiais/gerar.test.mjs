@@ -171,6 +171,7 @@ describe('PDF', { concurrency: 2 }, () => {
       for (const trecho of [...trechos, FICTICIO.telefone, EMAIL]) {
         assert.ok(texto.includes(trecho), `${nome}: falta "${trecho}"`);
       }
+      assert.doesNotMatch(texto, /[\uFB00-\uFB04]/, `${nome} tem caractere de ligatura`);
       assert.equal(texto.split('\f').length - 1, 1, `${nome} deve ter uma página`);
     }
   });
