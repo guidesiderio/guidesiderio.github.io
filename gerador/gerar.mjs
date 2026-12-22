@@ -8,7 +8,10 @@ import { parseArgs } from 'node:util';
 
 const SITE = 'https://guidesiderio.github.io/';
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const ARQUIVOS_ESTATICOS = ['site.css', 'icone.svg', 'foto.jpg', 'og.png', 'fontes/archivo.woff2', 'fontes/OFL.txt'];
+const ARQUIVOS_ESTATICOS = ['site.css', 'icone.svg', 'foto.jpg', 'og.png', 'fontes/inter.woff2', 'fontes/OFL.txt'];
+// Captura de projeto: assets/projetos/<id do projeto>.webp, com o texto alternativo em rotulos.json.
+const CAPTURA = { largura: 1120, altura: 700 };
+const arquivoDaCaptura = (id) => `projetos/${id}.webp`;
 const PAGINAS = {
   pt: { lang: 'pt-BR', locale: 'pt_BR', url: SITE, base: './', outra: 'en/', arquivo: 'index.html' },
   en: { lang: 'en', locale: 'en_US', url: `${SITE}en/`, base: '../', outra: '../', arquivo: 'en/index.html' },
@@ -175,7 +178,7 @@ const linkDeContato = (link, conteudo) =>
 const linkComContexto = (link, nome) =>
   html`<a href="${link.url}">${link.rotulo}<span class="so-leitor">: ${nome}</span></a>`;
 const tecnologias = (r, itens) =>
-  html`<p class="tecnologias"><span class="rotulo">${r.tecnologias}</span> ${itens.join(', ')}</p>`;
+  html`<p class="tecnologias"><span class="so-leitor">${r.tecnologias}: </span>${itens.join(' · ')}</p>`;
 
 function cabecaHtml({ lang, titulo, base, extra }) {
   return html`<!doctype html>
@@ -186,9 +189,10 @@ function cabecaHtml({ lang, titulo, base, extra }) {
 <title>${titulo}</title>
 ${extra}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0f2747">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090a">
 <link rel="icon" href="${base}assets/icone.svg" type="image/svg+xml">
-<link rel="preload" href="${base}assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/site.css">
 </head>`;
 }
@@ -241,7 +245,10 @@ function metadados(c, chave) {
 function pagina(c, r, chave) {
   const { lang, base, outra } = PAGINAS[chave];
   const f = formatadores(r);
-  const secoes = ['entregas', 'experiencia', 'metodo', 'projetos', 'habilidades', 'formacao', 'contato'];
+  const secoes = [
+    ['entregas', r.entregas], ['experiencia', r.experiencia], ['projetos', r.projetos], ['metodo', c.metodo.titulo],
+    ['habilidades', r.habilidades], ['formacao', r.formacao], ['contato', r.contato],
+  ];
   const idiomas = html`<nav class="idiomas" aria-label="${r.idiomas_nav}">
 <ul>
 ${['pt', 'en'].map((i) => html`<li>${i === chave
@@ -253,149 +260,128 @@ ${['pt', 'en'].map((i) => html`<li>${i === chave
   return html`${cabecaHtml({ lang, titulo: c.seo.titulo, base, extra: metadados(c, chave) })}
 <body>
 <a class="pular" href="#conteudo">${r.pular}</a>
-<header class="topo faixa">
-<div class="largura topo-linha">
+<div class="pagina">
+<header class="lateral">
+<div class="fixo">
+<div class="identidade">
+<img class="foto" src="${base}assets/foto.jpg" width="64" height="64" alt="${preencher(r.foto, { nome: c.perfil.nome })}">
+<h1>${c.perfil.nome}</h1>
+<p class="cargo">${c.perfil.titulo}</p>
+<dl class="fatos">
+<div><dt class="so-leitor">${r.local}</dt><dd>${c.perfil.local}</dd></div>
+<div><dt class="so-leitor">${r.disponibilidade}</dt><dd>${c.perfil.disponibilidade}</dd></div>
+</dl>
+</div>
+${idiomas}
 <nav class="secoes" aria-label="${r.navegacao}">
 <ul>
-${secoes.map((s) => html`<li><a href="#${s}">${r[s]}</a></li>
+${secoes.map(([id, nome]) => html`<li><a href="#${id}">${nome}</a></li>
 `)}</ul>
 </nav>
-${idiomas}
-</div>
-</header>
-<main id="conteudo" tabindex="-1">
-
-<section class="apresentacao faixa" aria-label="${r.apresentacao}">
-<div class="largura">
-<div class="identidade">
-<h1>${c.perfil.nome}</h1>
-<img class="foto" src="${base}assets/foto.jpg" width="128" height="128" alt="${preencher(r.foto, { nome: c.perfil.nome })}">
-</div>
-<p class="cargo">${c.perfil.titulo}</p>
-<div class="abertura">
-<div class="resumo">
-${c.perfil.resumo.map((p) => html`<p>${p}</p>
-`)}<ul class="links">
+<ul class="links">
 ${c.links.map((l) => html`<li>${linkDeContato(l, l.rotulo)}</li>
 `)}</ul>
 </div>
-<div class="lateral">
-<dl class="fatos">
-<div><dt>${r.disponibilidade}</dt><dd>${c.perfil.disponibilidade}</dd></div>
-<div><dt>${r.local}</dt><dd>${c.perfil.local}</dd></div>
-</dl>
-<nav class="indice" aria-labelledby="indice-titulo">
-<p id="indice-titulo">${r.indice}</p>
-<ul>
-${c.entregas.map((e) => html`<li><a href="#entrega-${e.id}">${e.nome}</a> <span>${e.ano}</span></li>
-`)}</ul>
-</nav>
-</div>
-</div>
-</div>
-</section>
-
-<section class="largura entregas" id="entregas" aria-labelledby="t-entregas">
-<h2 id="t-entregas">${r.entregas}</h2>
-${c.entregas.map((e) => html`<article class="entrega" id="entrega-${e.id}">
-<header>
-<h3>${e.nome}</h3>
-<p class="origem">${e.organizacao}, ${e.ano}</p>
 </header>
-<div class="fluxo">
-<div class="etapa"><h4>${r.problema}</h4><p>${e.problema}</p></div>
-<div class="etapa"><h4>${r.solucao}</h4><p>${e.solucao}</p></div>
-<div class="etapa etapa-resultado"><h4>${r.resultado}</h4><p>${e.resultado}</p></div>
-</div>
-<footer>
+
+<main>
+<section class="resumo" id="conteudo" tabindex="-1" aria-label="${r.apresentacao}">
+${c.perfil.resumo.map((p) => html`<p>${p}</p>
+`)}</section>
+
+<div class="secoes-conteudo">
+<section id="entregas" aria-labelledby="t-entregas">
+<h2 id="t-entregas">${r.entregas}</h2>
+${c.entregas.map((e) => html`<article class="item entrega" id="entrega-${e.id}">
+<p class="quando"><span>${e.ano}</span> <span>${e.organizacao}</span></p>
+<div>
+<h3>${e.nome}</h3>
+<p class="resultado"><span class="so-leitor">${r.resultado}: </span>${e.resultado}</p>
+<p class="detalhe"><span class="rotulo">${r.problema}</span> ${e.problema}</p>
+<p class="detalhe"><span class="rotulo">${r.solucao}</span> ${e.solucao}</p>
 ${tecnologias(r, e.tecnologias)}
-${e.link && html`<p>${linkComContexto(e.link, e.nome)}</p>`}
-</footer>
+${e.link && html`<p class="links">${linkComContexto(e.link, e.nome)}</p>`}
+</div>
 </article>
 `)}</section>
 
-<section class="largura bloco" id="experiencia" aria-labelledby="t-experiencia">
+<section id="experiencia" aria-labelledby="t-experiencia">
 <h2 id="t-experiencia">${r.experiencia}</h2>
-<div class="corpo">
-${c.experiencias.map((e) => html`<article class="experiencia" id="experiencia-${e.id}">
+${c.experiencias.map((e) => html`<article class="item experiencia" id="experiencia-${e.id}">
+<p class="quando"><span>${f.periodo(e.inicio, e.fim)}</span> <span>${e.local}</span></p>
+<div>
 <h3>${e.cargo}</h3>
 <p class="origem">${e.organizacao}</p>
-<p class="quando">${f.periodo(e.inicio, e.fim)}. ${e.local}</p>
-<ul>
+<ul class="topicos">
 ${e.itens.map((item) => html`<li>${item}</li>
 `)}</ul>
-</article>
-`)}</div>
-</section>
-
-<section class="metodo" id="metodo" aria-labelledby="t-metodo">
-<div class="largura bloco">
-<h2 id="t-metodo">${c.metodo.titulo}</h2>
-<ol class="corpo passos">
-${c.metodo.passos.map((p) => html`<li><h3>${p.titulo}</h3><p>${p.texto}</p></li>
-`)}</ol>
 </div>
-</section>
+</article>
+`)}</section>
 
-<section class="largura bloco" id="projetos" aria-labelledby="t-projetos">
+<section id="projetos" aria-labelledby="t-projetos">
 <h2 id="t-projetos">${r.projetos}</h2>
-<div class="corpo">
-${c.projetos.map((p) => html`<article class="projeto" id="projeto-${p.id}">
+${c.projetos.map((p) => html`<article class="item projeto" id="projeto-${p.id}">
+<p class="quando"><span>${p.ano}</span></p>
+<div>
 <h3>${p.nome}</h3>
-<p class="origem">${p.ano}</p>
-<p>${p.descricao}</p>
+<p class="descricao">${p.descricao}</p>
 ${tecnologias(r, p.tecnologias)}
 ${p.links.length > 0 && html`<ul class="links">
 ${p.links.map((l) => html`<li>${linkComContexto(l, p.nome)}</li>
 `)}</ul>`}
+${r.capturas[p.id] && html`<img class="captura" src="${base}assets/${arquivoDaCaptura(p.id)}" width="${CAPTURA.largura}" height="${CAPTURA.altura}" loading="lazy" decoding="async" alt="${r.capturas[p.id]}">`}
+</div>
 </article>
-`)}</div>
+`)}</section>
+
+<section id="metodo" aria-labelledby="t-metodo">
+<h2 id="t-metodo">${c.metodo.titulo}</h2>
+<ul>
+${c.metodo.passos.map((p) => html`<li class="item"><h3>${p.titulo}</h3><p class="descricao">${p.texto}</p></li>
+`)}</ul>
 </section>
 
-<section class="largura bloco" id="habilidades" aria-labelledby="t-habilidades">
+<section id="habilidades" aria-labelledby="t-habilidades">
 <h2 id="t-habilidades">${r.habilidades}</h2>
-<dl class="corpo tabela">
-${c.habilidades.map((h) => html`<div><dt>${h.grupo}</dt><dd>${h.itens.join(', ')}</dd></div>
+<dl>
+${c.habilidades.map((h) => html`<div class="item"><dt>${h.grupo}</dt><dd>${h.itens.join(', ')}</dd></div>
 `)}</dl>
 </section>
 
-<section class="largura bloco" id="formacao" aria-labelledby="t-formacao">
+<section id="formacao" aria-labelledby="t-formacao">
 <h2 id="t-formacao">${r.formacao}</h2>
-<div class="corpo">
-${c.formacao.map((x) => html`<article class="curso">
+${c.formacao.map((x) => html`<article class="item">
+<p class="quando"><span>${f.periodoFormacao(x)}</span></p>
+<div>
 <h3>${x.curso}</h3>
 <p class="origem">${x.instituicao}</p>
-<p class="quando">${f.periodoFormacao(x)}</p>
+</div>
 </article>
-`)}<div class="complementos">
-${c.certificacoes.length > 0 && html`<div>
+`)}${c.certificacoes.length > 0 && html`<div class="item">
 <h3>${r.certificacoes}</h3>
-<ul>
-${c.certificacoes.map((x) => html`<li>${x.nome}<span class="emissor">${x.emissor}</span></li>
+<ul class="pares">
+${c.certificacoes.map((x) => html`<li>${x.nome} <span>${x.emissor}</span></li>
 `)}</ul>
-</div>`}
-${c.idiomas.length > 0 && html`<div>
+</div>
+`}${c.idiomas.length > 0 && html`<div class="item">
 <h3>${r.idiomas}</h3>
-<ul>
-${c.idiomas.map((x) => html`<li>${x.nome}<span class="emissor">${x.nivel}</span></li>
+<ul class="pares">
+${c.idiomas.map((x) => html`<li>${x.nome} <span>${x.nivel}</span></li>
 `)}</ul>
-</div>`}
 </div>
+`}</section>
 </div>
-</section>
 </main>
 
-<footer class="contato faixa" id="contato">
-<div class="largura bloco">
+<footer id="contato">
 <h2>${r.contato}</h2>
-<div class="corpo">
-<p>${r.contato_texto}</p>
-<ul class="perfis">
-${c.links.map((l) => html`<li>${linkDeContato(l, html`${l.rotulo}<span>${l.url.replace(/^mailto:|^https?:\/\/(www\.)?|\/$/g, '')}</span>`)}</li>
+<p class="descricao">${r.contato_texto}</p>
+<ul>
+${c.links.map((l) => html`<li>${linkDeContato(l, html`<span>${l.rotulo}</span> <span>${l.url.replace(/^mailto:|^https?:\/\/(www\.)?|\/$/g, '')}</span>`)}</li>
 `)}</ul>
-</div>
-</div>
 </footer>
+</div>
 </body>
 </html>
 `.codigo;
@@ -414,8 +400,8 @@ function pagina404(rotulos) {
     base: '/',
     extra: html`<meta name="robots" content="noindex">`,
   })}
-<body class="erro faixa">
-<main class="largura">
+<body class="erro">
+<main>
 ${bloco(rotulos.pt, 'pt', 'h1')}
 ${bloco(rotulos.en, 'en', 'h2')}
 </main>
@@ -447,14 +433,14 @@ Sitemap: ${SITE}sitemap.xml
 // ---------- Execução ----------
 
 // O Git no Windows pode trocar LF por CRLF; essa diferença não conta.
-function conferirSaida(arquivos, saida) {
+function conferirSaida(arquivos, estaticos, saida) {
   const problemas = [];
   for (const [arquivo, codigo] of arquivos) {
     const destino = join(saida, arquivo);
     if (!existsSync(destino)) problemas.push(`${arquivo}: não existe`);
     else if (readFileSync(destino, 'utf8').replace(/\r\n/g, '\n') !== codigo) problemas.push(`${arquivo}: desatualizado`);
   }
-  for (const arquivo of ARQUIVOS_ESTATICOS) {
+  for (const arquivo of estaticos) {
     if (!existsSync(join(saida, 'assets', arquivo))) problemas.push(`assets/${arquivo}: não existe`);
   }
   if (problemas.length) {
@@ -475,6 +461,7 @@ function executar() {
   const saida = resolve(values.saida);
   const conteudo = lerConteudo(resolve(values.conteudo));
   const rotulos = lerJson(join(RAIZ, 'gerador', 'rotulos.json'));
+  const estaticos = [...ARQUIVOS_ESTATICOS, ...Object.keys(rotulos.pt.capturas).map(arquivoDaCaptura)];
 
   // Tudo é montado antes da primeira escrita: um erro não deixa o site pela metade.
   const arquivos = Object.entries(PAGINAS).map(([chave, { arquivo }]) => [
@@ -483,7 +470,7 @@ function executar() {
   arquivos.push(['404.html', pagina404(rotulos)], ['sitemap.xml', sitemap()], ['robots.txt', ROBOTS]);
 
   if (values.conferir) {
-    conferirSaida(arquivos, saida);
+    conferirSaida(arquivos, estaticos, saida);
     console.log(`Atualizado em ${saida}: ${arquivos.length} arquivos conferidos.`);
     return;
   }
@@ -493,7 +480,7 @@ function executar() {
     writeFileSync(destino, codigo);
   }
   if (saida !== RAIZ) {
-    for (const arquivo of ARQUIVOS_ESTATICOS) {
+    for (const arquivo of estaticos) {
       cpSync(join(RAIZ, 'assets', arquivo), join(saida, 'assets', arquivo));
     }
   }

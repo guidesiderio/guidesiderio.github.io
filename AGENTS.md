@@ -29,6 +29,13 @@ Site estático público. O texto vem de `conteudo/`; o HTML é gerado. Requer No
 
 Substitua `assets/foto.jpg` por outra com o mesmo nome. Nada mais muda, e não é preciso gerar de novo. Use JPEG quadrado, de 256 px a 400 px de lado, até 40 KB e sem metadados (a foto do celular pode guardar o local).
 
+## Trocar as capturas dos projetos
+
+- Cada captura fica em `assets/projetos/<id do projeto>.webp`: 1120 x 700 px, até 60 KB, tema escuro se o site tiver, sem dado pessoal na tela.
+- Mesmo projeto: substitua o arquivo com o mesmo nome. Se a tela mudou, atualize o texto alternativo em `capturas`, em `gerador/rotulos.json`, em PT e EN, e gere de novo.
+- Projeto novo: crie o arquivo e a entrada em `capturas` nos dois idiomas. Projeto sem site público fica sem imagem.
+- A verificação de privacidade não lê imagem. Olhe a captura antes do commit.
+
 ## Mudanças no visual ou no gerador
 
 - Rótulos de interface ficam em `gerador/rotulos.json`; estilo, em `assets/site.css`.

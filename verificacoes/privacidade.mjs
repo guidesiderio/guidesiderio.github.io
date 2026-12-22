@@ -8,7 +8,7 @@ import { arquivosVersionaveis, executar } from './apoio.mjs';
 
 // Formatos que não dá para ler como texto. Qualquer outro binário é recusado:
 // um PDF, por exemplo, pode guardar um telefone que esta verificação não veria.
-const BINARIOS = new Set(['.jpg', '.png', '.woff2']);
+const BINARIOS = new Set(['.jpg', '.png', '.webp', '.woff2']);
 
 // No que o visitante lê, nem a palavra "WhatsApp" ou um "mailto:" sem uso autorizado é aceito.
 const PUBLICADOS = new Set(['.html', '.json']);

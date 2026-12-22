@@ -120,3 +120,19 @@ test('mailto fora de links é recusado', () => {
   assert.equal(status, 1);
   assert.match(stderr, /projetos\[0\]\.links\[0\]\.url/);
 });
+
+test('cada captura de projeto tem texto alternativo nos dois idiomas, arquivo leve e tamanho declarado', () => {
+  const raiz = join(import.meta.dirname, '..');
+  const { pt, en } = JSON.parse(readFileSync(join(import.meta.dirname, 'rotulos.json'), 'utf8'));
+  const ids = Object.keys(pt.capturas);
+  assert.deepEqual(Object.keys(en.capturas), ids);
+  const saida = join(pasta, 'capturas');
+  assert.equal(gerar(join(raiz, 'conteudo'), saida).status, 0);
+  for (const id of ids) {
+    assert.ok(readFileSync(join(saida, `assets/projetos/${id}.webp`)).length <= 60 * 1024, id);
+    for (const pagina of ['index.html', 'en/index.html']) {
+      const imagem = readFileSync(join(saida, pagina), 'utf8').match(new RegExp(`<img[^>]*/projetos/${id}\\.webp"[^>]*>`))?.[0];
+      assert.match(imagem ?? '', /width="1120" height="700" loading="lazy"[^>]* alt="[^"]+"/, `${pagina}: ${id}`);
+    }
+  }
+});

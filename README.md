@@ -37,12 +37,12 @@ Para ver o site no computador, com Python instalado: `python -m http.server 8000
 | --- | --- |
 | `conteudo/` | Textos do site e o validador |
 | `gerador/gerar.mjs` | Cria as páginas; `--conteudo` e `--saida` mudam as pastas |
-| `gerador/rotulos.json` | Menu, títulos de seção e formatos de data |
+| `gerador/rotulos.json` | Menu, títulos de seção, texto alternativo das capturas e formatos de data |
 | `gerador/exemplo/` | Conteúdo fictício usado nos testes |
 | `materiais/` | Gera currículo e textos do LinkedIn e do GitHub a partir de `conteudo/`; veja [LEIAME.md](materiais/LEIAME.md) |
 | `verificacoes/` | Verificações locais e do GitHub Actions |
-| `assets/` | Estilo, foto, ícone, imagem de compartilhamento e fonte |
+| `assets/` | Estilo, foto, capturas dos projetos, ícone, imagem de compartilhamento e fonte |
 | `index.html`, `en/`, `404.html`, `sitemap.xml`, `robots.txt` | Gerados: não edite à mão |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem passar pelo Jekyll |
 
-A fonte Archivo usa a licença SIL OFL 1.1, em `assets/fontes/OFL.txt`.
+A fonte Inter usa a licença SIL OFL 1.1, em `assets/fontes/OFL.txt`.

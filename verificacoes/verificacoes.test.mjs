@@ -103,7 +103,7 @@ describe('links internos', () => {
     'âncora que não existe': ['en/index.html', trocar('href="#metodo"', 'href="#nada"'), /âncora "#nada"/],
     'maiúscula trocada': ['index.html', trocar('./assets/foto.jpg', './assets/Foto.jpg'), /Foto\.jpg, que não existe/],
     'página do sitemap que não existe': ['sitemap.xml', trocar('/en/</loc>', '/es/</loc>'), /es\/index\.html, que não existe/],
-    'fonte do CSS que não existe': ['assets/site.css', trocar('fontes/archivo.woff2', 'fontes/x.woff2'), /fontes\/x\.woff2, que não existe/],
+    'fonte do CSS que não existe': ['assets/site.css', trocar('fontes/inter.woff2', 'fontes/x.woff2'), /fontes\/x\.woff2, que não existe/],
     'imagem de compartilhamento que não existe': ['index.html', trocar('/assets/og.png"', '/assets/x.png"'), /assets\/x\.png, que não existe/],
   };
   for (const [nome, [arquivo, alterar, mensagem]] of Object.entries(CASOS)) {
