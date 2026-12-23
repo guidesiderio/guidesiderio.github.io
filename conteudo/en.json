@@ -28,7 +28,7 @@
       "fim": null,
       "local": "Teresina, Piauí, Brazil",
       "itens": [
-        "I delivered 5 Qlik Sense dashboards on top of PostgreSQL, all accepted by the departments that requested them.",
+        "I delivered 5 Qlik Sense dashboards on top of PostgreSQL.",
         "They include the Benchmark Staffing, Deinstitutionalization Policy and Appellate Court Case Assignment dashboards.",
         "I own the data layer: extraction, cleansing, transformation and loading.",
         "I maintain a Git repository with more than 150 SQL queries and load scripts, a data dictionary and automated tests."

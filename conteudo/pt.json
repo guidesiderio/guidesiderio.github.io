@@ -28,7 +28,7 @@
       "fim": null,
       "local": "Teresina, Piauí",
       "itens": [
-        "Entreguei 5 painéis em Qlik Sense sobre PostgreSQL, todos aceitos ou homologados pelas áreas solicitantes.",
+        "Entreguei 5 painéis em Qlik Sense sobre PostgreSQL.",
         "Entre eles estão os da Lotação Paradigma, da Política Antimanicomial e de Distribuição do 2º Grau.",
         "Respondo pela camada de dados: extração, saneamento, transformação e carga.",
         "Mantenho um repositório Git com mais de 150 consultas SQL e scripts de carga, dicionário de dados e testes automáticos."
